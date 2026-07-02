@@ -1,0 +1,19 @@
+{
+  "name": "@dykora/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FastAPI + LangGraph + MySQL backend (Python uv wrapper)",
+  "scripts": {
+    "install-deps": "uv sync",
+    "dev": "node scripts/dev.cjs",
+    "start": "node scripts/start.cjs",
+    "migrate": "uv run alembic upgrade head",
+    "migrate:new": "uv run alembic revision --autogenerate -m",
+    "seed": "uv run python -m app.scripts.seed",
+    "shell": "uv run python",
+    "test": "uv run pytest",
+    "lint": "uv run ruff check .",
+    "format": "uv run ruff format .",
+    "clean": "rm -rf .venv .pytest_cache .ruff_cache __pycache__"
+  }
+}

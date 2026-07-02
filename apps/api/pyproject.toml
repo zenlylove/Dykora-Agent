@@ -1,0 +1,87 @@
+[project]
+name = "dykora-api"
+version = "0.1.0"
+description = "Dykora Agent - AI gia sư tiếng Trung cho người Việt"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Dykora Team" }]
+license = { text = "MIT" }
+
+dependencies = [
+  # --- Web framework ---
+  "fastapi>=0.118.0",
+  "uvicorn[standard]>=0.34.0",
+  "python-multipart>=0.0.20",
+
+  # --- Database (MySQL 8.4 LTS) ---
+  "sqlalchemy[asyncio]>=2.0.36",
+  "alembic>=1.14.0",
+  # aiomysql = pure Python async driver (cross-platform, không cần MSVC)
+  # asyncmy = C extension, nhanh hơn nhưng cần MSVC build tools (chỉ dùng khi build production)
+  "aiomysql>=0.2.0",
+  "pymysql>=1.1.1",
+  "cryptography>=44.0.0",
+
+  # --- Config / validation ---
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
+  "email-validator>=2.2.0",
+
+  # --- Auth ---
+  "python-jose[cryptography]>=3.3.0",
+  "passlib[bcrypt]>=1.7.4",
+  "bcrypt==4.0.1",
+
+  # --- AI / LangGraph (latest) ---
+  "langgraph>=0.3.0",
+  "langgraph-checkpoint>=2.0.0",
+  "langchain>=0.3.0",
+  "langchain-core>=0.3.0",
+  "langchain-openai>=0.2.0",
+  "langchain-community>=0.3.0",
+  "openai>=1.60.0",
+
+  # --- Utilities ---
+  "python-dotenv>=1.0.1",
+  "httpx>=0.28.0",
+  "tenacity>=9.0.0",
+  "structlog>=24.4.0",
+  "orjson>=3.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.25.0",
+  "pytest-cov>=6.0.0",
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+  "pre-commit>=4.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM", "ASYNC", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/alembic/*" = ["E", "F"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true

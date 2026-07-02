@@ -1,0 +1,37 @@
+{
+  "name": "dykora-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI gia sư tiếng Trung cho người Việt — Next.js FE + FastAPI/LangGraph BE + MySQL",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:web": "pnpm --filter @dykora/web dev",
+    "dev:api": "pnpm --filter @dykora/api dev",
+    "dev:web-only": "pnpm dev:web",
+    "build": "pnpm --filter @dykora/web build",
+    "start": "pnpm -r --parallel run start",
+
+    "postinstall": "node scripts/postinstall.cjs",
+
+    "db:up": "docker compose up -d mysql",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d mysql",
+    "db:logs": "docker compose logs -f mysql",
+
+    "api:install": "pnpm --filter @dykora/api install-deps",
+    "api:migrate": "pnpm --filter @dykora/api migrate",
+    "api:seed": "pnpm --filter @dykora/api seed",
+    "api:shell": "pnpm --filter @dykora/api shell",
+    "api:test": "pnpm --filter @dykora/api test",
+    "api:lint": "pnpm --filter @dykora/api lint",
+
+    "setup": "pnpm install && pnpm api:install && pnpm db:up && pnpm api:migrate",
+    "setup:full": "pnpm setup && pnpm api:seed",
+
+    "clean": "pnpm -r exec sh -c \"rm -rf node_modules dist .next .venv __pycache__ .pytest_cache .ruff_cache\""
+  }
+}
